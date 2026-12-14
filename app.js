@@ -5,7 +5,10 @@ const save=()=>{try{localStorage.setItem('salon',JSON.stringify(rows))}catch(e){
 const en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g,'.').trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function go(i){step=i;seg.classList.toggle('on',i===4);
-  if(i<4){$(F[i]).focus()}else{document.activeElement.blur();seg.scrollIntoView({block:'center'})}}
+  if(i<4){$(F[i]).focus();show()}else{document.activeElement.blur();seg.scrollIntoView({block:'center'})}}
+// فرم همیشه بالای کیبورد دیده شود
+const show=()=>setTimeout(()=>$('form').scrollIntoView({block:'start'}),300);
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(F.includes(document.activeElement.id))show()});
 function setTrim(v){trim=v;[...seg.children].forEach(b=>b.classList.toggle('sel',b.dataset.v===v&&v!==''))}
 function render(){
   $('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
@@ -20,7 +23,7 @@ function commit(){
   edit<0?rows.push(r):rows[edit]=r; edit=-1; save(); fill([]); render(); go(0);
 }
 const next=()=>step<4?go(step+1):commit();
-F.forEach((f,i)=>{$(f).onfocus=()=>{step=i;seg.classList.remove('on')};
+F.forEach((f,i)=>{$(f).onfocus=()=>{step=i;seg.classList.remove('on');show()};
   $(f).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next()}}});
 // دکمه‌ها نباید کیبورد را ببندند
 ['next','prev'].forEach(id=>$(id).onpointerdown=e=>e.preventDefault());
