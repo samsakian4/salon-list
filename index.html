@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>لیست‌برداری سالن</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#047857">
 <style>
 :root{--bg:#f4f6f6;--card:#fff;--tx:#14201f;--ln:#ccd6d5;--ac:#0f766e;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#101615;--card:#1a2322;--tx:#e8efee;--ln:#34423f;color-scheme:dark}}
@@ -24,6 +24,15 @@ h1{font-size:15px;margin:0 0 6px}.card{padding:8px;margin-bottom:8px}
 .seg button{padding:8px;font-size:14px}.bar{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.bar button{padding:8px}
 #form{scroll-margin-top:6px}
 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}td button{min-height:40px;min-width:44px}button{touch-action:manipulation}
+/* UI UX Pro Max: industrial slate + green */
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--ln:#cbd5e1;--ac:#047857}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#f8fafc;--ln:#475569}}
+.fields{gap:8px}.seg{gap:8px}button{min-height:48px;cursor:pointer;transition:opacity .15s}button:active{opacity:.7}
+.tools button{font-weight:bold}tbody tr:nth-child(odd){background:color-mix(in srgb,var(--tx) 5%,transparent)}
+table{font-variant-numeric:tabular-nums}
+#toast{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <h1>لیست‌برداری سالن — <span id="title"></span></h1>
 <div class="card" id="form">
@@ -38,6 +47,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}td button{mi
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">پاک کردن کل لیست</button></div>
 <div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="toast" role="status"></div>
 <div class="bar"><button id="prev">قبلی</button><button id="next" class="pri">بعدی ←</button></div>
 <script src="xlsx.full.min.js"></script><script src="app.js"></script>
 </body></html>

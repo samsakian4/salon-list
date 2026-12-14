@@ -15,12 +15,14 @@ function render(){
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'')}
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1500)}
 function commit(){
   const r=[...F.map(f=>en($(f).value)),trim];
   if(!r[0]){alert('شماره کویل خالی است');return go(0)}
   const dup=rows.findIndex((x,i)=>x[0]===r[0]&&i!==edit);
   if(dup>=0&&!confirm(`این کویل در ردیف ${dup+1} ثبت شده. دوباره ثبت شود؟`))return go(0);
-  edit<0?rows.push(r):rows[edit]=r; edit=-1; save(); fill([]); render(); go(0);
+  const n=edit<0?rows.push(r):(rows[edit]=r,edit+1);toast(`✓ ردیف ${n} ثبت شد`); edit=-1; save(); fill([]); render(); go(0);
 }
 const next=()=>step<4?go(step+1):commit();
 F.forEach((f,i)=>{$(f).onfocus=()=>{step=i;seg.classList.remove('on');show()};
