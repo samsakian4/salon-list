@@ -8,7 +8,7 @@ function go(i){step=i;seg.classList.toggle('on',i===4);
   if(i<4){$(F[i]).focus()}else{document.activeElement.blur();seg.scrollIntoView({block:'center'})}}
 function setTrim(v){trim=v;[...seg.children].forEach(b=>b.classList.toggle('sel',b.dataset.v===v&&v!==''))}
 function render(){
-  $('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button data-del>✕</button></td></tr>`).reverse().join('');
+  $('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'')}
@@ -29,7 +29,7 @@ seg.onclick=e=>{const b=e.target.closest('button');if(b){if(trim===b.dataset.v){
 $('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;
   if(e.target.matches('[data-del]')){if(confirm(`ردیف ${i+1} حذف شود؟`)){rows.splice(i,1);edit=-1;save();fill([]);render()}}
   else{edit=i;fill(rows[i]);render();go(0)}};
-$('clr').onclick=()=>{if(confirm('همه ردیف‌ها پاک شود؟ اول خروجی اکسل گرفته‌اید؟')){rows=[];edit=-1;save();fill([]);render()}};
+$('clr').onclick=()=>{if(confirm('کل لیست پاک شود؟ قابل برگشت نیست. اول خروجی اکسل بگیرید.')){rows=[];edit=-1;save();fill([]);render()}};
 $('xl').onclick=()=>{
   if(!rows.length)return alert('لیست خالی است');
   const num=v=>v!==''&&!isNaN(v)?Number(v):v;
