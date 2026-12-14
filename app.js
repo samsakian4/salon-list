@@ -25,7 +25,7 @@ F.forEach((f,i)=>{$(f).onfocus=()=>{step=i;seg.classList.remove('on')};
 // دکمه‌ها نباید کیبورد را ببندند
 ['next','prev'].forEach(id=>$(id).onpointerdown=e=>e.preventDefault());
 $('next').onclick=next; $('prev').onclick=()=>go(Math.max(0,step-1));
-seg.onclick=e=>{const b=e.target.closest('button');if(b){setTrim(b.dataset.v);commit()}};
+seg.onclick=e=>{const b=e.target.closest('button');if(b){if(trim===b.dataset.v){setTrim('');return}setTrim(b.dataset.v);commit()}};
 $('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;
   if(e.target.matches('[data-del]')){if(confirm(`ردیف ${i+1} حذف شود؟`)){rows.splice(i,1);edit=-1;save();fill([]);render()}}
   else{edit=i;fill(rows[i]);render();go(0)}};
@@ -33,9 +33,9 @@ $('clr').onclick=()=>{if(confirm('همه ردیف‌ها پاک شود؟ اول 
 $('xl').onclick=()=>{
   if(!rows.length)return alert('لیست خالی است');
   const num=v=>v!==''&&!isNaN(v)?Number(v):v;
-  const ws=XLSX.utils.aoa_to_sheet([['ردیف','شماره کویل','ضخامت فعلی','ضخامت نهایی','وزن','تریم/دوبله'],
+  const ws=XLSX.utils.aoa_to_sheet([['ردیف','شماره کویل','ضخامت فعلی','ضخامت نهایی','وزن','وضعیت تریم و دوبله'],
     ...rows.map((r,i)=>[i+1,r[0],num(r[1]),num(r[2]),num(r[3]),r[4]])]);
-  ws['!cols']=[6,16,13,13,12,13].map(wch=>({wch}));
+  ws['!cols']=[6,16,13,13,12,22].map(wch=>({wch}));
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'سالن');wb.Workbook={Views:[{RTL:true}]};
   XLSX.writeFile(wb,`salon-${new Date().toLocaleDateString('en-CA')}.xlsx`);
 };

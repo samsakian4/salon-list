@@ -11,7 +11,7 @@ h1{font-size:18px;margin:4px 0 12px}.card{background:var(--card);border-radius:1
 label{display:block;font-size:13px;margin-bottom:8px}
 input,button{font:inherit;color:inherit;border:1px solid var(--ln);border-radius:8px;padding:11px;background:var(--card)}
 input{width:100%;margin-top:3px;font-size:18px}input:focus,.on{outline:2px solid var(--ac)}
-.seg{display:flex;gap:6px}.seg button{flex:1}.seg .sel{background:var(--ac);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg .sel{background:var(--ac);color:#fff}
 .bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
 .bar button{flex:1}.pri{background:var(--ac);color:#fff;flex:2!important;font-weight:bold}
 .wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
@@ -24,11 +24,11 @@ td,th{border-bottom:1px solid var(--ln);padding:8px 5px;text-align:center}
 <label>ضخامت فعلی<input id="cur" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label>
 <label>ضخامت نهایی<input id="fin" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label>
 <label>وزن<input id="wt" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label>
-<div style="font-size:13px;margin-bottom:4px">تریم / دوبله</div>
-<div class="seg" id="trim"><button data-v="شده">شده</button><button data-v="نشده">نشده</button><button data-v="">خالی</button></div>
+<div style="font-size:13px;margin-bottom:4px">وضعیت تریم و دوبله</div>
+<div class="seg" id="trim"><button data-v="تریم لازم داره">تریم لازم داره</button><button data-v="تریم شده">تریم شده</button><button data-v="دوبله لازم داره">دوبله لازم داره</button><button data-v="دوبله شده">دوبله شده</button></div>
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">لیست جدید</button></div>
-<div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>تریم</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="bar"><button id="prev">قبلی</button><button id="next" class="pri">بعدی ←</button></div>
 <script src="xlsx.full.min.js"></script><script src="app.js"></script>
 </body></html>
