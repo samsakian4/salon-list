@@ -38,8 +38,12 @@ table{font-variant-numeric:tabular-nums}
 @media print{@page{size:A5 portrait;margin:7mm}body{padding:0;background:#fff;color:#000}body>:not(#print){display:none!important}#print{display:block}
 #print table{width:100%;table-layout:fixed;font-size:8.5pt;white-space:normal}#print th,#print td{border:1px solid #000;padding:2px;overflow-wrap:anywhere}
 #print th:first-child:not([colspan]),#print td:first-child{width:8%}#print th:nth-child(6):not([colspan]),#print td:nth-child(6){width:23%;white-space:nowrap}#print thead{display:table-header-group}#print tr{break-inside:avoid}}
+.item{display:flex;gap:8px;margin-bottom:8px}.item button:first-child{flex:1;text-align:right}[data-rm]{color:#dc2626}#lname{margin:0 0 6px;font-size:13px;font-weight:bold}#arch[hidden]{display:none}
 </style></head><body>
 <h1>لیست‌برداری سالن — <span id="title"></span></h1>
+<div class="tools"><button id="new">＋ لیست جدید</button><button id="old">لیست‌های قبلی</button></div>
+<div class="card" id="arch" hidden></div>
+<p id="lname"></p>
 <div class="card" id="form">
 <div class="fields">
 <label>شماره کویل<input id="coil" inputmode="numeric" enterkeyhint="next" autocomplete="off"></label>

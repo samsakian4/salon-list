@@ -1,7 +1,14 @@
 const $=id=>document.getElementById(id), F=['coil','cur','fin','wt'], seg=$('trim');
 let rows=[], edit=-1, step=0, trim='';
-try{rows=JSON.parse(localStorage.getItem('salon'))||[]}catch(e){}
-const save=()=>{try{localStorage.setItem('salon',JSON.stringify(rows))}catch(e){alert('ذخیره نشد! همین الان خروجی اکسل بگیرید.')}};
+// چند لیست: [{name,date,rows}] و شماره لیست فعال
+let lists=[],cur=0;
+try{const d=JSON.parse(localStorage.getItem('salon-lists'));
+  if(d){lists=d.lists;cur=d.cur}
+  else lists=[{name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:JSON.parse(localStorage.getItem('salon'))||[]}];
+}catch(e){}
+if(!lists[cur]){cur=0;if(!lists.length)lists=[{name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:[]}]}
+rows=lists[cur].rows;
+const save=()=>{try{lists[cur].rows=rows;localStorage.setItem('salon-lists',JSON.stringify({lists,cur}))}catch(e){alert('ذخیره نشد! همین الان خروجی اکسل بگیرید.')}};
 const en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g,'.').trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function go(i){step=i;seg.classList.toggle('on',i===4);
@@ -12,6 +19,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(F.incl
 function setTrim(v){trim=v;[...seg.children].forEach(b=>b.classList.toggle('sel',b.dataset.v===v&&v!==''))}
 function render(){
   $('rows').innerHTML=rows.map((r,i)=>!match(r,i)?'':`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
+  $('lname').textContent=`${lists[cur].name} — ${lists[cur].date}`;
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
   filters();
 }
