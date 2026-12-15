@@ -2,23 +2,47 @@ const HEAD=['ردیف','شماره کویل','ضخامت فعلی','ضخامت �
 const STATUS=['تریم شده','دوبله شده','تریم لازم داره','دوبله لازم داره',''];
 const dest=s=>s.endsWith('شده')?'نورد':s?'داپلر':'';
 const cells=(r,i)=>[String(i+1),...r,dest(r[4])];
-const flt=Array(7).fill(null); // null = همه
-const match=(r,i)=>cells(r,i).every((c,k)=>flt[k]===null||c===flt[k]);
-const shown=()=>rows.map((r,i)=>[r,i]).filter(([r,i])=>match(r,i)).map(([r,i])=>cells(r,i));
+const flt=Array(7).fill(null); // null = همه، وگرنه Set از مقدارهای انتخاب‌شده
+let sortK=null,sortD=1,openK=-1;
+const match=(r,i)=>{const c=cells(r,i);return c.every((v,k)=>flt[k]===null||flt[k].has(v))};
+const cmp=(a,b)=>{if(a===b)return 0;if(a==='')return 1;if(b==='')return -1;
+  const x=Number(a),y=Number(b);return !isNaN(x)&&!isNaN(y)?x-y:a.localeCompare(b,'fa',{numeric:true})};
+// asc=true: ترتیب ثبت (برای چاپ/اکسل)، false: جدیدترین بالا (برای جدول)
+function order(asc){
+  let idx=rows.map((_,i)=>i).filter(i=>match(rows[i],i));
+  if(sortK===null)return asc?idx:idx.reverse();
+  return idx.sort((p,q)=>sortD*cmp(cells(rows[p],p)[sortK],cells(rows[q],q)[sortK])||p-q);
+}
+const shown=()=>order(true).map(i=>cells(rows[i],i));
 const num=v=>v!==''&&!isNaN(v)?Number(v):v;
 const kg=(list,s)=>Math.round(list.filter(c=>c[5]===s).reduce((a,c)=>a+(Number(c[4])||0),0)*100)/100;
 const today=()=>new Date().toLocaleDateString('fa-IR');
 
 function filters(){
   $('filters').innerHTML=HEAD.map((h,k)=>{
-    const vals=[...new Set(rows.map((r,i)=>cells(r,i)[k]))].sort((a,b)=>a.localeCompare(b,'fa',{numeric:true}));
-    if(flt[k]!==null&&!vals.includes(flt[k]))flt[k]=null;
-    return `<label>${h}<select data-k="${k}"><option value="*">همه</option>${vals.map(v=>`<option value="${esc(v)}"${flt[k]===v?' selected':''}>${esc(v)||'(خالی)'}</option>`).join('')}</select></label>`}).join('');
+    const vals=[...new Set(rows.map((r,i)=>cells(r,i)[k]))].sort(cmp);
+    if(flt[k])flt[k]=new Set([...flt[k]].filter(v=>vals.includes(v)));
+    if(flt[k]&&!flt[k].size)flt[k]=null;
+    const n=flt[k]?flt[k].size:0;
+    return `<details data-k="${k}"${openK===k?' open':''}><summary>${h}${n?` <b>(${n})</b>`:''}</summary><div class="opts">${vals.map(v=>`<label><input type="checkbox" value="${esc(v)}"${!flt[k]||flt[k].has(v)?' checked':''}> ${esc(v)||'(خالی)'}</label>`).join('')}</div></details>`}).join('');
   const l=shown();
   $('sum').textContent=`${l.length} ردیف — جمع وزن: ${l.reduce((a,c)=>a+(Number(c[4])||0),0).toLocaleString('en')} کیلو`;
+  $('sk').value=sortK===null?'':sortK;$('sd').textContent=sortD>0?'▲ صعودی':'▼ نزولی';
+  document.querySelectorAll('.wrap thead th[data-s]').forEach(t=>t.dataset.a=+t.dataset.s===sortK?(sortD>0?' ▲':' ▼'):'');
 }
-$('filters').onchange=e=>{const v=e.target.value;flt[e.target.dataset.k]=v==='*'?null:v;render()};
-$('nof').onclick=()=>{flt.fill(null);render()};
+$('sk').innerHTML='<option value="">پیش‌فرض (جدیدترین بالا)</option>'+HEAD.map((h,k)=>`<option value="${k}">${h}</option>`).join('');
+$('sk').onchange=e=>{sortK=e.target.value===''?null:+e.target.value;render()};
+$('sd').onclick=()=>{sortD*=-1;render()};
+document.querySelectorAll('.wrap thead th').forEach((t,k)=>{if(k<6){t.dataset.s=k;t.style.cursor='pointer'}});
+document.querySelector('.wrap thead').onclick=e=>{const k=e.target.dataset.s;if(k===undefined)return;
+  if(sortK===+k)sortD*=-1;else{sortK=+k;sortD=1}render()};
+$('filters').onchange=e=>{
+  const k=+e.target.closest('details').dataset.k;openK=k;
+  const vals=[...e.target.closest('.opts').querySelectorAll('input')];
+  const on=vals.filter(x=>x.checked).map(x=>x.value);
+  flt[k]=on.length===vals.length||!on.length?null:new Set(on);render()};
+$('filters').addEventListener('toggle',e=>{const k=+e.target.dataset.k;if(e.target.open)openK=k;else if(openK===k)openK=-1},true);
+$('nof').onclick=()=>{flt.fill(null);sortK=null;sortD=1;render()};
 
 $('pr').onclick=()=>{
   const l=shown(); if(!l.length)return alert('ردیفی برای چاپ نیست');
@@ -71,7 +95,7 @@ function fileName(){
   try{localStorage.setItem('salon-count',JSON.stringify({d,n}))}catch(e){}
   return `${ORD[n-1]||'شماره '+n} گزارش تاریخ ${d}.xlsx`;
 }
-function open_(i){cur=i;rows=lists[i].rows;edit=-1;flt.fill(null);save();fill([]);$('arch').hidden=true;render();scrollTo(0,0)}
+function open_(i){cur=i;rows=lists[i].rows;edit=-1;flt.fill(null);sortK=null;sortD=1;save();fill([]);$('arch').hidden=true;render();scrollTo(0,0)}
 function archive(){
   $('arch').innerHTML=lists.map((l,i)=>`<div class="item"><button data-open="${i}">${i===cur?'● ':''}${esc(l.name)} — ${l.date} (${l.rows.length} کویل)</button><button data-rm="${i}">حذف</button></div>`).reverse().join('');
 }

@@ -18,7 +18,7 @@ const show=()=>setTimeout(()=>$('form').scrollIntoView({block:'start'}),300);
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(F.includes(document.activeElement.id))show()});
 function setTrim(v){trim=v;[...seg.children].forEach(b=>b.classList.toggle('sel',b.dataset.v===v&&v!==''))}
 function render(){
-  $('rows').innerHTML=rows.map((r,i)=>!match(r,i)?'':`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
+  $('rows').innerHTML=order().map(i=>{const r=rows[i];return `<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`}).join('');
   $('lname').textContent=`${lists[cur].name} — ${lists[cur].date}`;
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
   filters();if(window.updStats)updStats();

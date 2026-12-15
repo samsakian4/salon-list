@@ -33,7 +33,7 @@ table{font-variant-numeric:tabular-nums}
 #toast{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#filters label{margin:0}select{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px}
+#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;align-items:start}select{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px}
 #print{display:none}
 @media print{@page{size:A5 portrait;margin:7mm}body{padding:0;background:#fff;color:#000}body>:not(#print){display:none!important}#print{display:block}
 #print table{width:100%;table-layout:fixed;font-size:8.5pt;white-space:normal}#print th,#print td{border:1px solid #000;padding:2px;overflow-wrap:anywhere}
@@ -64,6 +64,10 @@ body #stats,body.home #stats{display:grid!important;grid-template-columns:repeat
 .fields{grid-template-columns:repeat(4,1fr)}.seg{grid-template-columns:repeat(4,1fr)}.bar{right:220px;justify-content:center}.bar button{max-width:300px}
 table{font-size:15px}}
 @media print{#home,#side,#stats{display:none!important}}
+#sortbar{display:flex;gap:8px;align-items:center;margin:8px 0}#sortbar select{flex:1}#sortbar button{min-height:40px;white-space:nowrap}
+#filters details{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:6px 8px}#filters summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px}
+.opts{max-height:200px;overflow:auto;margin-top:6px}.opts label{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14px}.opts input{width:22px;height:22px;margin:0;flex:none}
+.wrap thead th[data-s]::after{content:attr(data-a)}
 </style></head><body class="home">
 <div id="home"><header><h1>لیست‌برداری <b>سالن</b></h1><small>ثبت سریع و مدیریت هوشمند کویل‌ها</small></header><img src="hero.jpg" alt=""><div class="tiles"><button data-go="form"><i>＋</i><span>ثبت کویل جدید<small>ورود اطلاعات</small></span></button><button data-go="old"><i>🗂</i><span>لیست‌های قبلی<small>مشاهده و بازیابی</small></span></button><button data-go="table"><i>✎</i><span>مدیریت لیست‌ها<small>ویرایش و حذف</small></span></button><button data-go="filter"><i>📈</i><span>گزارش‌ها<small>فیلتر ستون‌ها</small></span></button><button data-go="imp"><i>⬆</i><span>ورود از اکسل<small>بازیابی لیست قدیمی</small></span></button><button data-go="xl"><i>📗</i><span>خروجی اکسل<small>فایل Excel</small></span></button><button data-go="pr"><i>🖨</i><span>چاپ لیست<small>چاپ A5</small></span></button></div></div><nav id="side"><img src="icon-192.png" alt=""><button data-go="home">داشبورد</button><button data-go="imp">ورود از اکسل</button><button data-go="form">ثبت کویل جدید</button><button data-go="old">لیست‌های قبلی</button><button data-go="table">مدیریت لیست‌ها</button><button data-go="filter">گزارش‌ها</button><button data-go="xl">خروجی اکسل</button><button data-go="pr">چاپ لیست</button><p>Omid Alborz</p></nav><div id="stats"><div>تعداد کویل‌ها<b id="s0"></b></div><div>جمع وزن (کیلو)<b id="s1"></b></div><div>تحویل به نورد<b id="s2"></b></div><div>تحویل به داپلر<b id="s3"></b></div><div>امروز<b id="s4"></b></div></div>
 <div id="top"><button data-go="home">⌂ خانه</button><h2 id="title"></h2></div>
@@ -82,7 +86,7 @@ table{font-size:15px}}
 <div class="seg" id="trim"><button data-v="تریم لازم داره">تریم لازم داره</button><button data-v="تریم شده">تریم شده</button><button data-v="دوبله لازم داره">دوبله لازم داره</button><button data-v="دوبله شده">دوبله شده</button></div>
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">پاک کردن کل لیست</button></div>
-<details class="card" id="flt"><summary>فیلتر گزارش</summary><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
+<details class="card" id="flt"><summary>فیلتر گزارش</summary><div id="sortbar"><span>مرتب‌سازی:</span><select id="sk"></select><button id="sd"></button></div><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
 <div class="tools"><button id="pr">چاپ A5</button></div><p id="sum"></p>
 <div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="toast" role="status"></div>
