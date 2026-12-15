@@ -27,16 +27,20 @@ $('pr').onclick=()=>{
   window.print();
 };
 
-function chart(data){
-  const c=document.createElement('canvas');c.width=900;c.height=480;
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,480);x.direction='rtl';x.textAlign='right';x.font='26px Tahoma';
-  x.fillStyle='#0f172a';x.fillText('وزن کویل‌ها به تفکیک وضعیت (کیلو)',880,45);
-  const max=Math.max(1,...data.map(d=>d[1]));
-  data.forEach(([n,v],i)=>{const y=85+i*78,w=480*v/max;
-    x.fillStyle='#0f172a';x.fillText(n,880,y+32);
-    x.fillStyle=n.endsWith('شده')?'#047857':n==='بدون وضعیت'?'#94a3b8':'#d97706';x.fillRect(640-w,y,w,46);
-    x.fillStyle='#0f172a';x.fillText(v.toLocaleString('en'),630-w,y+32)});
-  return c.toDataURL('image/png');
+// نمودار خطی بومی اکسل به شیت دوم اضافه می‌شود
+async function addChart(buf){
+  const z=await JSZip.loadAsync(buf),R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/relationships';
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const rel=(type,target)=>`${X}<Relationships xmlns="${P}"><Relationship Id="rIdC" Type="${R}/${type}" Target="${target}"/></Relationships>`;
+  z.file('xl/charts/chart1.xml',`${X}<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:pPr rtl="1"/><a:r><a:rPr lang="fa-IR" sz="1200"/><a:t>وضعیت سالن (کیلو)</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/><c:spPr><a:ln w="34925"><a:solidFill><a:srgbClr val="16A34A"/></a:solidFill></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="8"/></c:marker><c:dLbls><c:dLblPos val="t"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat><c:strRef><c:f>'نمودار'!$A$3:$A$7</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>'نمودار'!$B$3:$B$7</c:f></c:numRef></c:val><c:smooth val="0"/></c:ser><c:marker val="1"/><c:axId val="1"/><c:axId val="2"/></c:lineChart><c:catAx><c:axId val="1"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:crossAx val="2"/></c:catAx><c:valAx><c:axId val="2"/><c:scaling><c:orientation val="minMax"/><c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="r"/><c:majorGridlines/><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:crossAx val="1"/><c:crosses val="max"/></c:valAx></c:plotArea><c:plotVisOnly val="1"/></c:chart></c:chartSpace>`);
+  z.file('xl/drawings/drawing1.xml',`${X}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>10</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>3</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>30</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="chart"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="${R}" r:id="rIdC"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>`);
+  z.file('xl/drawings/_rels/drawing1.xml.rels',rel('chart','../charts/chart1.xml'));
+  z.file('xl/worksheets/_rels/sheet2.xml.rels',rel('drawing','../drawings/drawing1.xml'));
+  const sh=await z.file('xl/worksheets/sheet2.xml').async('string');
+  z.file('xl/worksheets/sheet2.xml',sh.replace('</worksheet>',`<drawing xmlns:r="${R}" r:id="rIdC"/></worksheet>`));
+  const ct=await z.file('[Content_Types].xml').async('string');
+  z.file('[Content_Types].xml',ct.replace('</Types>','<Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>'));
+  return z.generateAsync({type:'uint8array',compression:'DEFLATE'});
 }
 async function workbook(){
   const l=shown(),wb=new ExcelJS.Workbook();
@@ -55,7 +59,6 @@ async function workbook(){
   s.addRow(['جمع تحویل به نورد',{formula:'B3+B4',result:data[0][1]+data[1][1]}]);
   s.addRow(['جمع تحویل به داپلر',{formula:'B5+B6',result:data[2][1]+data[3][1]}]);
   s.columns.forEach(c=>c.width=20);style(s);
-  s.addImage(wb.addImage({base64:chart(data),extension:'png'}),{tl:{col:0,row:10},ext:{width:450,height:240}});
   return wb;
 }
 const ORD=['اولین','دومین','سومین','چهارمین','پنجمین','ششمین','هفتمین','هشتمین','نهمین','دهمین'];
@@ -87,7 +90,7 @@ $('arch').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 };
 $('xl').onclick=async()=>{
   if(!shown().length)return alert('ردیفی برای خروجی نیست');
-  const b=await (await workbook()).xlsx.writeBuffer();
+  const b=await addChart(await (await workbook()).xlsx.writeBuffer());
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b]));
   a.download=fileName();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };

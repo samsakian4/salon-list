@@ -21,7 +21,7 @@ function render(){
   $('rows').innerHTML=rows.map((r,i)=>!match(r,i)?'':`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
   $('lname').textContent=`${lists[cur].name} — ${lists[cur].date}`;
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
-  filters();
+  filters();if(window.updStats)updStats();
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'')}
 let tt;

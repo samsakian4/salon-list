@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>لیست‌برداری سالن</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#047857">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#06142e">
 <style>
 :root{--bg:#f4f6f6;--card:#fff;--tx:#14201f;--ln:#ccd6d5;--ac:#0f766e;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#101615;--card:#1a2322;--tx:#e8efee;--ln:#34423f;color-scheme:dark}}
@@ -39,8 +39,34 @@ table{font-variant-numeric:tabular-nums}
 #print table{width:100%;table-layout:fixed;font-size:8.5pt;white-space:normal}#print th,#print td{border:1px solid #000;padding:2px;overflow-wrap:anywhere}
 #print th:first-child:not([colspan]),#print td:first-child{width:8%}#print th:nth-child(6):not([colspan]),#print td:nth-child(6){width:23%;white-space:nowrap}#print thead{display:table-header-group}#print tr{break-inside:avoid}}
 .item{display:flex;gap:8px;margin-bottom:8px}.item button:first-child{flex:1;text-align:right}[data-rm]{color:#dc2626}#lname{margin:0 0 6px;font-size:13px;font-weight:bold}#arch[hidden]{display:none}
-</style></head><body>
-<h1>لیست‌برداری سالن — <span id="title"></span></h1>
+/* طرح سرمه‌ای و سبز */
+@media screen{:root{--bg:#06142e;--card:#10244a;--tx:#f1f5ff;--ln:#2c4676;--ac:#16a34a;color-scheme:dark}
+header{text-align:center}header h1{font-size:28px;margin:4px 0}header b{color:#4ade80}header small{opacity:.8}
+#home img{width:100%;border-radius:16px;margin:10px 0;display:block}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tiles button{display:flex;align-items:center;gap:8px;text-align:right;min-height:76px;border-radius:14px;background:linear-gradient(160deg,#1b3664,#0c1e40);font-size:14px;font-weight:bold}
+.tiles i{font-style:normal;font-size:22px;width:34px;text-align:center;color:#4ade80}.tiles small{display:block;font-size:11px;font-weight:normal;opacity:.7;margin-top:4px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#stats div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:11px}
+#stats b{display:block;font-size:18px;color:#4ade80;margin-top:4px}
+#top{display:flex;gap:10px;align-items:center;margin-bottom:8px}#top h2{font-size:15px;margin:0}
+#side{display:none}
+body.home{padding-bottom:12px}#side{display:none}body:not(.home) #home,body:not(.home) #stats{display:none}
+}
+@media screen and (max-width:999px){body.home>:not(#home):not(#stats):not(#toast):not(script):not(#side){display:none!important}}
+@media screen and (min-width:1000px){
+body,body.home{padding:16px 236px 90px 16px;background:linear-gradient(#06142ecc,#06142e 420px),url(hero.jpg) top/100% auto no-repeat var(--bg)}
+body>*{max-width:1200px;margin-inline:auto}
+#home,#top [data-go]{display:none!important}
+#side{display:flex!important;flex-direction:column;gap:8px;position:fixed;top:0;bottom:0;right:0;width:220px;padding:16px;background:#081a3a;border-left:1px solid var(--ln);overflow:auto}
+#side img{width:110px;margin:0 auto 8px}#side button{text-align:right;flex:none}#side button:first-of-type{background:var(--ac)}#side p{margin-top:auto;text-align:center;opacity:.8}
+body #stats,body.home #stats{display:grid!important;grid-template-columns:repeat(5,1fr)}#stats b{font-size:26px}
+.fields{grid-template-columns:repeat(4,1fr)}.seg{grid-template-columns:repeat(4,1fr)}.bar{right:220px;justify-content:center}.bar button{max-width:300px}
+table{font-size:15px}}
+@media print{#home,#side,#stats{display:none!important}}
+</style></head><body class="home">
+<div id="home"><header><h1>لیست‌برداری <b>سالن</b></h1><small>ثبت سریع و مدیریت هوشمند کویل‌ها</small></header><img src="hero.jpg" alt=""><div class="tiles"><button data-go="form"><i>＋</i><span>ثبت کویل جدید<small>ورود اطلاعات</small></span></button><button data-go="old"><i>🗂</i><span>لیست‌های قبلی<small>مشاهده و بازیابی</small></span></button><button data-go="table"><i>✎</i><span>مدیریت لیست‌ها<small>ویرایش و حذف</small></span></button><button data-go="filter"><i>📈</i><span>گزارش‌ها<small>فیلتر ستون‌ها</small></span></button><button data-go="xl"><i>📗</i><span>خروجی اکسل<small>فایل Excel</small></span></button><button data-go="pr"><i>🖨</i><span>چاپ لیست<small>چاپ A5</small></span></button></div></div><nav id="side"><img src="icon-192.png" alt=""><button data-go="home">داشبورد</button><button data-go="form">ثبت کویل جدید</button><button data-go="old">لیست‌های قبلی</button><button data-go="table">مدیریت لیست‌ها</button><button data-go="filter">گزارش‌ها</button><button data-go="xl">خروجی اکسل</button><button data-go="pr">چاپ لیست</button><p>Omid Alborz</p></nav><div id="stats"><div>تعداد کویل‌ها<b id="s0"></b></div><div>جمع وزن (کیلو)<b id="s1"></b></div><div>تحویل به نورد<b id="s2"></b></div><div>تحویل به داپلر<b id="s3"></b></div><div>امروز<b id="s4"></b></div></div>
+<div id="top"><button data-go="home">⌂ خانه</button><h2 id="title"></h2></div>
 <div class="tools"><button id="new">＋ لیست جدید</button><button id="old">لیست‌های قبلی</button></div>
 <div class="card" id="arch" hidden></div>
 <p id="lname"></p>
@@ -55,11 +81,11 @@ table{font-variant-numeric:tabular-nums}
 <div class="seg" id="trim"><button data-v="تریم لازم داره">تریم لازم داره</button><button data-v="تریم شده">تریم شده</button><button data-v="دوبله لازم داره">دوبله لازم داره</button><button data-v="دوبله شده">دوبله شده</button></div>
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">پاک کردن کل لیست</button></div>
-<details class="card"><summary>فیلتر گزارش</summary><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
+<details class="card" id="flt"><summary>فیلتر گزارش</summary><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
 <div class="tools"><button id="pr">چاپ A5</button></div><p id="sum"></p>
 <div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="toast" role="status"></div>
 <div class="bar"><button id="prev">قبلی</button><button id="next" class="pri">بعدی ←</button></div>
 <div id="print"></div>
-<script src="exceljs.min.js"></script><script src="app.js"></script><script src="report.js"></script>
+<script src="exceljs.min.js"></script><script src="jszip.min.js"></script><script src="app.js"></script><script src="report.js"></script><script src="ui.js"></script>
 </body></html>
