@@ -33,6 +33,11 @@ table{font-variant-numeric:tabular-nums}
 #toast{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#filters label{margin:0}select{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px}
+#print{display:none}
+@media print{@page{size:A5 portrait;margin:7mm}body{padding:0;background:#fff;color:#000}body>:not(#print){display:none!important}#print{display:block}
+#print table{width:100%;table-layout:fixed;font-size:8.5pt;white-space:normal}#print th,#print td{border:1px solid #000;padding:2px;overflow-wrap:anywhere}
+#print th:first-child:not([colspan]),#print td:first-child{width:8%}#print th:nth-child(6):not([colspan]),#print td:nth-child(6){width:23%;white-space:nowrap}#print thead{display:table-header-group}#print tr{break-inside:avoid}}
 </style></head><body>
 <h1>لیست‌برداری سالن — <span id="title"></span></h1>
 <div class="card" id="form">
@@ -46,8 +51,11 @@ table{font-variant-numeric:tabular-nums}
 <div class="seg" id="trim"><button data-v="تریم لازم داره">تریم لازم داره</button><button data-v="تریم شده">تریم شده</button><button data-v="دوبله لازم داره">دوبله لازم داره</button><button data-v="دوبله شده">دوبله شده</button></div>
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">پاک کردن کل لیست</button></div>
+<details class="card"><summary>فیلتر گزارش</summary><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
+<div class="tools"><button id="pr">چاپ A5</button></div><p id="sum"></p>
 <div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="toast" role="status"></div>
 <div class="bar"><button id="prev">قبلی</button><button id="next" class="pri">بعدی ←</button></div>
-<script src="xlsx.full.min.js"></script><script src="app.js"></script>
+<div id="print"></div>
+<script src="exceljs.min.js"></script><script src="app.js"></script><script src="report.js"></script>
 </body></html>

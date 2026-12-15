@@ -11,8 +11,9 @@ const show=()=>setTimeout(()=>$('form').scrollIntoView({block:'start'}),300);
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(F.includes(document.activeElement.id))show()});
 function setTrim(v){trim=v;[...seg.children].forEach(b=>b.classList.toggle('sel',b.dataset.v===v&&v!==''))}
 function render(){
-  $('rows').innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
+  $('rows').innerHTML=rows.map((r,i)=>!match(r,i)?'':`<tr data-i="${i}"><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><button>ویرایش</button><button data-del>حذف</button></td></tr>`).reverse().join('');
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
+  filters();
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'')}
 let tt;
@@ -35,14 +36,4 @@ $('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.
   if(e.target.matches('[data-del]')){if(confirm(`ردیف ${i+1} حذف شود؟`)){rows.splice(i,1);edit=-1;save();fill([]);render()}}
   else{edit=i;fill(rows[i]);render();go(0)}};
 $('clr').onclick=()=>{if(confirm('کل لیست پاک شود؟ قابل برگشت نیست. اول خروجی اکسل بگیرید.')){rows=[];edit=-1;save();fill([]);render()}};
-$('xl').onclick=()=>{
-  if(!rows.length)return alert('لیست خالی است');
-  const num=v=>v!==''&&!isNaN(v)?Number(v):v;
-  const ws=XLSX.utils.aoa_to_sheet([['ردیف','شماره کویل','ضخامت فعلی','ضخامت نهایی','وزن','وضعیت تریم و دوبله'],
-    ...rows.map((r,i)=>[i+1,r[0],num(r[1]),num(r[2]),num(r[3]),r[4]])]);
-  ws['!cols']=[6,16,13,13,12,22].map(wch=>({wch}));
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'سالن');wb.Workbook={Views:[{RTL:true}]};
-  XLSX.writeFile(wb,`salon-${new Date().toLocaleDateString('en-CA')}.xlsx`);
-};
-render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
