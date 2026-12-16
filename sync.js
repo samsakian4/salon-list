@@ -1,6 +1,9 @@
 // همگام‌سازی گوشی و دسکتاپ با دیتابیس آنلاین (Supabase)؛ هر لیست جدا و آخرین ویرایش برنده است
 const SB='https://vrplzmdyxjxrebinmvms.supabase.co/rest/v1/rpc/',KEY='sb_publishable_DNoGAt0jcyU1qUmn0lnB4w_zYw22J4r';
-let code=localStorage.getItem('salon-code')||'',busy=false,again=false,timer;
+// کد مشترک داخل خود اپ است؛ همه‌ی دستگاه‌ها خودکار یک لیست مشترک را می‌بینند
+const code='salon-GeJnhpIp2Q6A5GpD-jFGg6fi';
+try{localStorage.removeItem('salon-code')}catch(e){}
+let busy=false,again=false,timer;
 let tombs=[];try{tombs=JSON.parse(localStorage.getItem('salon-tombs'))||[]}catch(e){}
 function tomb(l){if(!l||!l.id)return;tombs=tombs.filter(t=>t.id!==l.id);tombs.push({id:l.id,name:l.name,date:l.date,ts:Date.now()});try{localStorage.setItem('salon-tombs',JSON.stringify(tombs))}catch(e){}}
 const st=m=>{$('syncst').textContent=m};
@@ -37,17 +40,8 @@ async function sync(){
   finally{busy=false;if(again){again=false;syncSoon()}}
 }
 function syncSoon(){clearTimeout(timer);timer=setTimeout(sync,1200)}
-function setupSync(){
-  const def=code||('salon-'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6));
-  const v=prompt('کد مشترک همگام‌سازی (حداقل ۶ حرف).\nهمین کد را روی گوشی و دسکتاپ وارد کنید؛ هر کس کد را بداند به لیست‌ها دسترسی دارد.\nبرای خاموش کردن، خالی بگذارید:',def);
-  if(v===null)return;
-  code=v.trim();
-  if(code&&code.length<6){code='';return alert('کد باید حداقل ۶ حرف باشد')}
-  try{localStorage.setItem('salon-code',code)}catch(e){}
-  sync();
-}
 addEventListener('online',syncSoon);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setInterval(()=>{if(!document.hidden)sync()},20000);
-st(code?'☁ در حال همگام‌سازی…':'☁ همگام‌سازی خاموش است');
-if(code)sync();
+st('☁ در حال همگام‌سازی…');
+sync();

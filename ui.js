@@ -1,5 +1,4 @@
 function view(k){
-  if(k==='sync')return setupSync();
   if(k==='imp')return $('impf').click();
   document.body.classList.toggle('home',k==='home');
   if(k==='xl'||k==='pr'){document.body.classList.add('home');return $(k).click()}
