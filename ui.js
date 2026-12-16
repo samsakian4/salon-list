@@ -27,15 +27,15 @@ $('impf').onchange=async e=>{
     const ws=wb.getWorksheet('لیست')||wb.worksheets[0];
     let hr=0,col={};
     ws.eachRow((r,n)=>{if(hr)return;const h=r.values.map(txt);if(h.some(x=>x.includes('شماره کویل'))){hr=n;
-      h.forEach((x,i)=>{if(x.includes('شماره کویل'))col.coil=i;else if(x.includes('فعلی'))col.cur=i;else if(x.includes('نهایی'))col.fin=i;else if(x.startsWith('وزن'))col.wt=i;else if(x.includes('وضعیت')||x.includes('تریم'))col.st=i})}});
+      h.forEach((x,i)=>{if(x.includes('شماره کویل'))col.coil=i;else if(x.includes('فعلی'))col.cur=i;else if(x.includes('نهایی'))col.fin=i;else if(x.startsWith('وزن'))col.wt=i;else if(x.includes('عرض'))col.wid=i;else if(x.includes('وضعیت')||x.includes('تریم'))col.st=i})}});
     if(!hr)return alert('ستون «شماره کویل» در فایل پیدا نشد');
     const out=[];let odd=0;
     ws.eachRow((r,n)=>{if(n<=hr)return;const v=r.values,g=k=>col[k]?txt(v[col[k]]):'';
       if(!g('coil'))return;let s=g('st');if(s&&!OK.includes(s)){odd++;s=''}
-      out.push([g('coil'),g('cur'),g('fin'),g('wt'),s])});
+      out.push([g('coil'),g('cur'),g('fin'),g('wt'),s,...(s===W&&g('wid')?[g('wid')]:[])])});
     if(!out.length)return alert('ردیفی در فایل پیدا نشد');
     const name=prompt('نام لیست واردشده:',f.name.replace(/\.xlsx$/i,''));if(name===null)return;
-    lists.push({name:name.trim()||'لیست واردشده',date:new Date().toLocaleDateString('fa-IR'),rows:out});
+    lists.push({name:name.trim()||'لیست واردشده',date:new Date().toLocaleDateString('fa-IR'),rows:out,ts:Date.now()});
     open_(lists.length-1);
     toast(`✓ ${out.length} کویل وارد شد`);
     if(odd)alert(`${odd} ردیف وضعیتی داشت که با گزینه‌های فعلی نمی‌خواند (مثلاً «شده» یا «نشده») و خالی وارد شد.`);

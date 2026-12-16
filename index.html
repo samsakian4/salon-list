@@ -70,6 +70,7 @@ table{font-size:15px}}
 .wrap thead th[data-s]::after{content:attr(data-a)}
 #syncst{margin:0 0 6px;font-size:12px;opacity:.8}
 .allrow{border-bottom:1px solid var(--ln);font-weight:bold}
+#widl{margin-top:8px}#widl[hidden]{display:none}
 </style></head><body class="home">
 <div id="home"><header><h1>لیست‌برداری <b>سالن</b></h1><small>ثبت سریع و مدیریت هوشمند کویل‌ها</small></header><img src="hero.jpg" alt=""><div class="tiles"><button data-go="form"><i>＋</i><span>ثبت کویل جدید<small>ورود اطلاعات</small></span></button><button data-go="old"><i>🗂</i><span>لیست‌های قبلی<small>مشاهده و بازیابی</small></span></button><button data-go="table"><i>✎</i><span>مدیریت لیست‌ها<small>ویرایش و حذف</small></span></button><button data-go="filter"><i>📈</i><span>گزارش‌ها<small>فیلتر ستون‌ها</small></span></button><button data-go="imp"><i>⬆</i><span>ورود از اکسل<small>بازیابی لیست قدیمی</small></span></button><button data-go="xl"><i>📗</i><span>خروجی اکسل<small>فایل Excel</small></span></button><button data-go="pr"><i>🖨</i><span>چاپ لیست<small>چاپ A5</small></span></button></div></div><nav id="side"><img src="icon-192.png" alt=""><button data-go="home">داشبورد</button><button data-go="imp">ورود از اکسل</button><button data-go="form">ثبت کویل جدید</button><button data-go="old">لیست‌های قبلی</button><button data-go="table">مدیریت لیست‌ها</button><button data-go="filter">گزارش‌ها</button><button data-go="xl">خروجی اکسل</button><button data-go="pr">چاپ لیست</button><p>Omid Alborz</p></nav><div id="stats"><div>تعداد کویل‌ها<b id="s0"></b></div><div>جمع وزن (کیلو)<b id="s1"></b></div><div>تحویل به نورد<b id="s2"></b></div><div>تحویل به داپلر<b id="s3"></b></div><div>امروز<b id="s4"></b></div></div>
 <div id="top"><button data-go="home">⌂ خانه</button><h2 id="title"></h2></div>
@@ -86,11 +87,12 @@ table{font-size:15px}}
 </div>
 <div style="font-size:13px;margin-bottom:4px">وضعیت تریم و دوبله</div>
 <div class="seg" id="trim"><button data-v="تریم لازم داره">تریم لازم داره</button><button data-v="تریم شده">تریم شده</button><button data-v="دوبله لازم داره">دوبله لازم داره</button><button data-v="دوبله شده">دوبله شده</button></div>
+<label id="widl" hidden>عرض<input id="wid" name="wid" spellcheck="false" inputmode="decimal" enterkeyhint="done" autocomplete="off"></label>
 </div>
 <div class="tools"><button id="xl">خروجی اکسل</button><button id="clr">پاک کردن کل لیست</button></div>
 <details class="card" id="flt"><summary>فیلتر گزارش</summary><div id="sortbar"><span>مرتب‌سازی:</span><select id="sk"></select><button id="sd"></button></div><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
 <div class="tools"><button id="pr">چاپ A5</button></div><p id="sum"></p>
-<div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عرض</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="toast" role="status"></div>
 <div class="bar"><button id="next" class="pri">بعدی ←</button><button id="prev">قبلی</button></div>
 <div id="print"></div>

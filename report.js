@@ -1,8 +1,9 @@
-const HEAD=['ردیف','شماره کویل','ضخامت فعلی','ضخامت نهایی','وزن','وضعیت','مقصد'];
+const HEAD=['ردیف','شماره کویل','ضخامت فعلی','ضخامت نهایی','وزن','وضعیت','مقصد','عرض'];
 const STATUS=['تریم شده','دوبله شده','تریم لازم داره','دوبله لازم داره',''];
 const dest=s=>s.endsWith('شده')?'نورد':s?'داپلر':'';
-const cells=(r,i)=>[String(i+1),...r,dest(r[4])];
-const flt=Array(7).fill(null); // null = همه، وگرنه Set از مقدارهای انتخاب‌شده
+const cells=(r,i)=>[String(i+1),r[0]||'',r[1]||'',r[2]||'',r[3]||'',r[4]||'',dest(r[4]||''),r[5]||''];
+const flt=Array(8).fill(null); // null = همه، وگرنه Set از مقدارهای انتخاب‌شده
+const filtered=()=>flt.some(Boolean);
 let sortK=null,sortD=1,openK=-1;
 const match=(r,i)=>{const c=cells(r,i);return c.every((v,k)=>flt[k]===null||flt[k].has(v))};
 const cmp=(a,b)=>{if(a===b)return 0;if(a==='')return 1;if(b==='')return -1;
@@ -22,18 +23,18 @@ function filters(){
   const sc={},y=scrollY;document.querySelectorAll('#filters details').forEach(d=>sc[d.dataset.k]=d.querySelector('.opts').scrollTop);
   $('filters').innerHTML=HEAD.map((h,k)=>{
     const vals=[...new Set(rows.map((r,i)=>cells(r,i)[k]))].sort(cmp);
-    if(flt[k])flt[k]=new Set([...flt[k]].filter(v=>vals.includes(v)));
+    if(flt[k]){const s=new Set([...flt[k]].filter(v=>vals.includes(v)));flt[k]=s.size?s:null}
     return `<details data-k="${k}"${openK===k?' open':''}><summary>${h}${flt[k]?` <b>(${flt[k].size})</b>`:''}</summary><div class="opts"><label class="allrow"><input type="checkbox" class="all"${!flt[k]?' checked':''}> انتخاب همه</label>${vals.map(v=>`<label><input type="checkbox" value="${esc(v)}"${!flt[k]||flt[k].has(v)?' checked':''}> ${esc(v)||'(خالی)'}</label>`).join('')}</div></details>`}).join('');
   document.querySelectorAll('#filters details').forEach(d=>d.querySelector('.opts').scrollTop=sc[d.dataset.k]||0);scrollTo(0,y);
   const l=shown();
-  $('sum').textContent=`${l.length} ردیف — جمع وزن: ${l.reduce((a,c)=>a+(Number(c[4])||0),0).toLocaleString('en')} کیلو`;
+  $('sum').textContent=`${l.length} ردیف — جمع وزن: ${l.reduce((a,c)=>a+(Number(c[4])||0),0).toLocaleString('en')} کیلو${filtered()?' — ⚠ فیلتر فعال':''}`;
   $('sk').value=sortK===null?'':sortK;$('sd').textContent=sortD>0?'▲ صعودی':'▼ نزولی';
   document.querySelectorAll('.wrap thead th[data-s]').forEach(t=>t.dataset.a=+t.dataset.s===sortK?(sortD>0?' ▲':' ▼'):'');
 }
 $('sk').innerHTML='<option value="">پیش‌فرض (جدیدترین بالا)</option>'+HEAD.map((h,k)=>`<option value="${k}">${h}</option>`).join('');
 $('sk').onchange=e=>{sortK=e.target.value===''?null:+e.target.value;render()};
 $('sd').onclick=()=>{sortD*=-1;render()};
-document.querySelectorAll('.wrap thead th').forEach((t,k)=>{if(k<6){t.dataset.s=k;t.style.cursor='pointer'}});
+document.querySelectorAll('.wrap thead th').forEach((t,k)=>{const m=k<6?k:k===6?7:-1;if(m>=0){t.dataset.s=m;t.style.cursor='pointer'}});
 document.querySelector('.wrap thead').onclick=e=>{const k=e.target.dataset.s;if(k===undefined)return;
   if(sortK===+k)sortD*=-1;else{sortK=+k;sortD=1}render()};
 $('filters').onchange=e=>{
@@ -47,8 +48,9 @@ $('nof').onclick=()=>{flt.fill(null);sortK=null;sortD=1;render()};
 
 $('pr').onclick=()=>{
   const l=shown(); if(!l.length)return alert('ردیفی برای چاپ نیست');
+  if(filtered()&&!confirm('فیلتر فعال است؛ فقط ردیف‌های فیلترشده چاپ می‌شود. ادامه؟'))return;
   const total=l.reduce((a,c)=>a+(Number(c[4])||0),0);
-  $('print').innerHTML=`<table><thead><tr><th colspan="7">${esc(lists[cur].name)} — ${lists[cur].date}</th></tr><tr>${HEAD.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map(c=>`<tr>${c.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}<tr><th colspan="4">جمع (${l.length} کویل)</th><th>${total.toLocaleString('en')}</th><th colspan="2">کیلو</th></tr></tbody></table>`;
+  $('print').innerHTML=`<table><thead><tr><th colspan="8">${esc(lists[cur].name)} — ${lists[cur].date}</th></tr><tr>${HEAD.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map(c=>`<tr>${c.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}<tr><th colspan="4">جمع (${l.length} کویل)</th><th>${total.toLocaleString('en')}</th><th colspan="3">کیلو</th></tr></tbody></table>`;
   window.print();
 };
 
@@ -73,10 +75,10 @@ async function workbook(){
   const style=ws=>ws.eachRow(r=>r.eachCell(c=>{c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.font={name:'Tahoma',size:10,bold:r.number<3};
     c.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}}));
   const ws=wb.addWorksheet('لیست',{views:[{rightToLeft:true,state:'frozen',ySplit:2}],pageSetup:{...page,printTitlesRow:'1:2'}});
-  ws.addRow([`${lists[cur].name} — ${lists[cur].date}`]);ws.mergeCells('A1:G1');ws.addRow(HEAD);
-  l.forEach(c=>ws.addRow([Number(c[0]),c[1],num(c[2]),num(c[3]),num(c[4]),c[5],c[6]]));
-  [6,13,10,10,10,17,9].forEach((w,i)=>ws.getColumn(i+1).width=w);
-  const last=l.length+2;ws.autoFilter=`A2:G${last}`;style(ws);
+  ws.addRow([`${lists[cur].name} — ${lists[cur].date}`]);ws.mergeCells('A1:H1');ws.addRow(HEAD);
+  l.forEach(c=>ws.addRow([Number(c[0]),c[1],num(c[2]),num(c[3]),num(c[4]),c[5],c[6],num(c[7])]));
+  [6,13,10,10,10,17,9,9].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  const last=l.length+2;ws.autoFilter=`A2:H${last}`;style(ws);
   const s=wb.addWorksheet('نمودار',{views:[{rightToLeft:true}],pageSetup:page});
   s.addRow(['خلاصه وزن سالن']);s.mergeCells('A1:C1');s.addRow(['وضعیت','وزن (کیلو)','مقصد']);
   const data=STATUS.map(st=>[st||'بدون وضعیت',kg(l,st)]);
@@ -96,7 +98,7 @@ function fileName(){
   try{localStorage.setItem('salon-count',JSON.stringify({d,n}))}catch(e){}
   return `${ORD[n-1]||'شماره '+n} گزارش تاریخ ${d}.xlsx`;
 }
-function open_(i){cur=i;rows=lists[i].rows;edit=-1;flt.fill(null);sortK=null;sortD=1;save();fill([]);$('arch').hidden=true;render();scrollTo(0,0)}
+function open_(i){cur=i;rows=lists[i].rows;edit=-1;flt.fill(null);sortK=null;sortD=1;persist();if(window.syncSoon)syncSoon();fill([]);$('arch').hidden=true;render();scrollTo(0,0)}
 function archive(){
   $('arch').innerHTML=lists.map((l,i)=>`<div class="item"><button data-open="${i}">${i===cur?'● ':''}${esc(l.name)} — ${l.date} (${l.rows.length} کویل)</button><button data-rm="${i}">حذف</button></div>`).reverse().join('');
 }
@@ -104,7 +106,7 @@ $('old').onclick=()=>{$('arch').hidden=!$('arch').hidden;archive()};
 $('new').onclick=()=>{
   const name=prompt('نام لیست جدید:',`لیست ${(lists.length+1).toLocaleString('fa-IR')}`);
   if(name===null)return;
-  lists.push({name:name.trim()||'بدون نام',date:new Date().toLocaleDateString('fa-IR'),rows:[]});open_(lists.length-1);go(0);
+  lists.push({name:name.trim()||'بدون نام',date:new Date().toLocaleDateString('fa-IR'),rows:[],ts:Date.now()});open_(lists.length-1);go(0);
 };
 $('arch').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.open!==undefined)return open_(+b.dataset.open);
@@ -115,6 +117,7 @@ $('arch').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 };
 $('xl').onclick=async()=>{
   if(!shown().length)return alert('ردیفی برای خروجی نیست');
+  if(filtered()&&!confirm('فیلتر فعال است؛ فقط ردیف‌های فیلترشده در اکسل می‌آید. ادامه؟'))return;
   const b=await addChart(await (await workbook()).xlsx.writeBuffer());
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b]));
   a.download=fileName();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
