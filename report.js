@@ -19,12 +19,12 @@ const kg=(list,s)=>Math.round(list.filter(c=>c[5]===s).reduce((a,c)=>a+(Number(c
 const today=()=>new Date().toLocaleDateString('fa-IR');
 
 function filters(){
+  const sc={},y=scrollY;document.querySelectorAll('#filters details').forEach(d=>sc[d.dataset.k]=d.querySelector('.opts').scrollTop);
   $('filters').innerHTML=HEAD.map((h,k)=>{
     const vals=[...new Set(rows.map((r,i)=>cells(r,i)[k]))].sort(cmp);
     if(flt[k])flt[k]=new Set([...flt[k]].filter(v=>vals.includes(v)));
-    if(flt[k]&&!flt[k].size)flt[k]=null;
-    const n=flt[k]?flt[k].size:0;
-    return `<details data-k="${k}"${openK===k?' open':''}><summary>${h}${n?` <b>(${n})</b>`:''}</summary><div class="opts">${vals.map(v=>`<label><input type="checkbox" value="${esc(v)}"${!flt[k]||flt[k].has(v)?' checked':''}> ${esc(v)||'(خالی)'}</label>`).join('')}</div></details>`}).join('');
+    return `<details data-k="${k}"${openK===k?' open':''}><summary>${h}${flt[k]?` <b>(${flt[k].size})</b>`:''}</summary><div class="opts"><label class="allrow"><input type="checkbox" class="all"${!flt[k]?' checked':''}> انتخاب همه</label>${vals.map(v=>`<label><input type="checkbox" value="${esc(v)}"${!flt[k]||flt[k].has(v)?' checked':''}> ${esc(v)||'(خالی)'}</label>`).join('')}</div></details>`}).join('');
+  document.querySelectorAll('#filters details').forEach(d=>d.querySelector('.opts').scrollTop=sc[d.dataset.k]||0);scrollTo(0,y);
   const l=shown();
   $('sum').textContent=`${l.length} ردیف — جمع وزن: ${l.reduce((a,c)=>a+(Number(c[4])||0),0).toLocaleString('en')} کیلو`;
   $('sk').value=sortK===null?'':sortK;$('sd').textContent=sortD>0?'▲ صعودی':'▼ نزولی';
@@ -38,9 +38,10 @@ document.querySelector('.wrap thead').onclick=e=>{const k=e.target.dataset.s;if(
   if(sortK===+k)sortD*=-1;else{sortK=+k;sortD=1}render()};
 $('filters').onchange=e=>{
   const k=+e.target.closest('details').dataset.k;openK=k;
-  const vals=[...e.target.closest('.opts').querySelectorAll('input')];
+  const vals=[...e.target.closest('.opts').querySelectorAll('input:not(.all)')];
+  if(e.target.classList.contains('all'))vals.forEach(x=>x.checked=e.target.checked);
   const on=vals.filter(x=>x.checked).map(x=>x.value);
-  flt[k]=on.length===vals.length||!on.length?null:new Set(on);render()};
+  flt[k]=on.length===vals.length?null:new Set(on);render()};
 $('filters').addEventListener('toggle',e=>{const k=+e.target.dataset.k;if(e.target.open)openK=k;else if(openK===k)openK=-1},true);
 $('nof').onclick=()=>{flt.fill(null);sortK=null;sortD=1;render()};
 
@@ -109,7 +110,7 @@ $('arch').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.open!==undefined)return open_(+b.dataset.open);
   const i=+b.dataset.rm;
   if(!confirm(`«${lists[i].name}» با همه کویل‌هایش حذف شود؟`))return;
-  lists.splice(i,1);if(!lists.length)lists.push({name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:[]});
+  tomb(lists[i]);lists.splice(i,1);if(!lists.length)lists.push({name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:[]});
   open_(i<cur?cur-1:Math.min(cur,lists.length-1));$('arch').hidden=false;archive();
 };
 $('xl').onclick=async()=>{

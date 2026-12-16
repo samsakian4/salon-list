@@ -7,8 +7,11 @@ try{const d=JSON.parse(localStorage.getItem('salon-lists'));
   else lists=[{name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:JSON.parse(localStorage.getItem('salon'))||[]}];
 }catch(e){}
 if(!lists[cur]){cur=0;if(!lists.length)lists=[{name:'لیست ۱',date:new Date().toLocaleDateString('fa-IR'),rows:[]}]}
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+lists.forEach(l=>{l.id=l.id||uid();if(l.ts==null)l.ts=l.rows.length?Date.now():0});
 rows=lists[cur].rows;
-const save=()=>{try{lists[cur].rows=rows;localStorage.setItem('salon-lists',JSON.stringify({lists,cur}))}catch(e){alert('ذخیره نشد! همین الان خروجی اکسل بگیرید.')}};
+const persist=()=>{try{lists.forEach(l=>{l.id=l.id||uid()});lists[cur].rows=rows;localStorage.setItem('salon-lists',JSON.stringify({lists,cur}))}catch(e){alert('ذخیره نشد! همین الان خروجی اکسل بگیرید.')}};
+const save=()=>{lists[cur].ts=Date.now();persist();if(window.syncSoon)syncSoon()};
 const en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g,'.').trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function go(i){step=i;seg.classList.toggle('on',i===4);
