@@ -30,6 +30,7 @@ function render(){
   $('lname').textContent=`${lists[cur].name} — ${lists[cur].date}`;
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
   if(window.updStats)updStats();
+  if(window.chartRefresh)chartRefresh();
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'');$('wid').value=r[5]||''}
 let tt;
