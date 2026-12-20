@@ -7,6 +7,8 @@ function view(k){
   if(k==='filter'){$('flt').open=true;return $('flt').scrollIntoView()}
   if(k==='table')return $('rows').closest('.wrap').scrollIntoView();
   if(k==='chart')return chartOpen();
+  if(k==='scan')return scanOpen();
+  if(k==='bc')return bcOpen();
   go(0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)view(b.dataset.go)});

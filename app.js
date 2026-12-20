@@ -31,6 +31,7 @@ function render(){
   $('title').textContent=edit<0?`ردیف ${rows.length+1}`:`ویرایش ردیف ${edit+1}`;
   if(window.updStats)updStats();
   if(window.chartRefresh)chartRefresh();
+  if(window.bcRefresh)bcRefresh();
 }
 function fill(r){F.forEach((f,i)=>$(f).value=r[i]||'');setTrim(r[4]||'');$('wid').value=r[5]||''}
 let tt;
@@ -49,7 +50,7 @@ function commit(){
 }
 const next=()=>step<4?go(step+1):step===4&&trim===W?go(5):commit();
 FW.forEach((f,i)=>{const st=f==='wid'?5:i;$(f).onfocus=()=>{step=st;seg.classList.remove('on');show()};
-  $(f).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next()}}});
+  $(f).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(Date.now()<(window.scanBlock||0))return;next()}}});
 // دکمه‌ها نباید کیبورد را ببندند
 ['next','prev'].forEach(id=>$(id).onpointerdown=e=>e.preventDefault());
 $('next').onclick=next; $('prev').onclick=()=>go(Math.max(0,step-1));
