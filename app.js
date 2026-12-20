@@ -40,8 +40,10 @@ function commit(){
   if(!r[0]){alert('شماره کویل خالی است');return go(0)}
   const bad=[[1,'ضخامت فعلی',1],[2,'ضخامت نهایی',2],[3,'وزن',3],[5,'عرض',5]].find(([k])=>r[k]!==undefined&&!isNum(r[k]));
   if(bad){alert(`«${bad[1]}» باید عدد باشد (مثلاً 1200 یا 2.5)`);return go(bad[2])}
-  const dup=rows.findIndex((x,i)=>x[0]===r[0]&&i!==edit);
-  if(dup>=0&&!confirm(`این کویل در ردیف ${dup+1} ثبت شده. دوباره ثبت شود؟`))return go(0);
+  // هشدار فقط وقتی که همه‌ی فیلدها (کویل، ضخامت‌ها، وزن، وضعیت، عرض) دقیقاً برابر باشند؛ هم‌شماره با وزن/مشخصات متفاوت مجاز است
+  const same=(p,q)=>(p||'')===(q||'')||(isNum(p||'')&&isNum(q||'')&&p!==''&&q!==''&&Number(p)===Number(q));
+  const dup=rows.findIndex((x,i)=>i!==edit&&x[0]===r[0]&&same(x[1],r[1])&&same(x[2],r[2])&&same(x[3],r[3])&&(x[4]||'')===(r[4]||'')&&same(x[5],r[5]));
+  if(dup>=0&&!confirm(`این کویل با همین مشخصات دقیقاً در ردیف ${dup+1} ثبت شده. دوباره ثبت شود؟`))return go(0);
   const n=edit<0?rows.push(r):(rows[edit]=r,edit+1);toast(`✓ ردیف ${n} ثبت شد`); edit=-1; save(); fill([]); render(); go(0);
 }
 const next=()=>step<4?go(step+1):step===4&&trim===W?go(5):commit();
