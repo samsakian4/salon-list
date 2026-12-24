@@ -72,29 +72,6 @@ table{font-size:15px}}
 .allrow{border-bottom:1px solid var(--ln);font-weight:bold}
 #widl{margin-top:8px}#widl[hidden]{display:none}
 #tl2 button{padding:8px 4px;font-size:13px}
-.scanbtn{width:100%;margin-bottom:8px;font-weight:bold;border-color:var(--ac)}
-#scan{position:fixed;inset:0;z-index:30;background:#000;max-width:none!important}#scan[hidden]{display:none}
-#sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#sf{position:absolute;left:8%;right:8%;top:36%;height:24%;border:3px solid #4ade80;border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
-#sm{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;margin:0;padding:0 12px;text-align:center;color:#fff;text-shadow:0 1px 3px #000}
-#sb{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:0;right:0;display:flex;gap:10px;justify-content:center}#sb button{min-width:120px}
-#bcp[hidden]{display:none}#bcp h3{margin:0 0 8px;font-size:15px}#bcp .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:end}
-#bcp .ctl{flex:1;min-width:140px;font-size:12px;margin:0}#bcp .ctl select,#bcp .ctl input{margin-top:3px;min-height:44px;font-size:14px}#bcp .cap{margin:4px 0;font-size:13px;opacity:.9}
-#bcp .chip{min-height:44px;padding:6px 14px;border-radius:22px}#bcp .prev{max-height:420px;overflow:auto;background:#cbd5e1;border-radius:8px;padding:6px}
-.bgrid{direction:rtl}
-.bl{box-sizing:border-box;background:#fff;color:#000;border:.3mm dashed #999;padding:1.5mm 2mm;display:inline-flex;vertical-align:top;margin:0 0 2mm 2mm;flex-direction:column;justify-content:space-between;overflow:hidden;break-inside:avoid;font-family:Tahoma,system-ui,sans-serif}
-.bl .bn{font-weight:bold;font-size:11pt;text-align:center;line-height:1.1}.bl svg{display:block;width:100%}
-.bl .bd{font:6.5pt/1 monospace;text-align:center;letter-spacing:.25mm;direction:ltr}.bl .bx{font-size:6.8pt;text-align:center;line-height:1.1}
-.bl.sg{display:flex;margin:0 0 2mm;border:0;break-after:page;page-break-after:always}.bl.sg:last-child{break-after:auto;page-break-after:auto}
-@media print{.bl.sg{margin:0}}
-.sh{box-sizing:border-box;width:100mm;height:149.6mm;margin:0 auto 4mm;background:#fff;color:#000;border:.2mm solid #bbb;display:flex;flex-direction:column;overflow:hidden;break-after:page;page-break-after:always;font-family:Tahoma,system-ui,sans-serif;direction:rtl}
-.sh .hf{box-sizing:border-box;height:74.8mm;flex:none;padding:5mm 6mm;display:flex;flex-direction:column;justify-content:space-between}
-.sh .hf+.hf{border-top:.5mm solid #000}
-.sh .bn{font-weight:bold;font-size:26pt;text-align:center;line-height:1}.sh svg{display:block;width:100%}
-.sh .bd{font:10pt/1 monospace;text-align:center;letter-spacing:.6mm;direction:ltr}.sh .bx{font-size:13pt;text-align:center;line-height:1.1}
-.sh:last-child{break-after:auto;page-break-after:auto}
-@media print{.sh{margin:0;border:0}}
-#bcp details{font-size:13px;margin:6px 0}#bcp details summary{cursor:pointer;min-height:36px;display:flex;align-items:center}#bcp ol{margin:6px 0;padding-inline-start:20px;line-height:1.9}
 #chartp[hidden]{display:none}#chartp h3{margin:0 0 8px;font-size:15px}
 #chartp .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:end}
 #chartp .chip{min-height:40px;padding:6px 12px;font-size:13px;border-radius:20px}
@@ -105,14 +82,13 @@ table{font-size:15px}}
 #chartp .sv{overflow-x:auto;padding-bottom:4px}#chartp svg{display:block;max-width:none;font-family:inherit}
 #chartp text{fill:var(--tx)}#chartp .gl{stroke:var(--ln);stroke-width:1}
 </style></head><body class="home">
-<div id="home"><header><h1>لیست‌برداری <b>سالن</b></h1><small>ثبت سریع و مدیریت هوشمند کویل‌ها</small></header><img src="hero.jpg" alt=""><div class="tiles"><button data-go="form"><i>＋</i><span>ثبت کویل جدید<small>ورود اطلاعات</small></span></button><button data-go="old"><i>🗂</i><span>لیست‌های قبلی<small>مشاهده و بازیابی</small></span></button><button data-go="table"><i>✎</i><span>مدیریت لیست‌ها<small>ویرایش و حذف</small></span></button><button data-go="filter"><i>📈</i><span>گزارش‌ها<small>فیلتر ستون‌ها</small></span></button><button data-go="imp"><i>⬆</i><span>ورود از اکسل<small>بازیابی لیست قدیمی</small></span></button><button data-go="scan"><i>📷</i><span>اسکن بارکد<small>پر شدن خودکار فیلدها</small></span></button><button data-go="bc"><i>🏷</i><span>چاپ بارکد<small>برچسب کویل‌ها</small></span></button><button data-go="chart"><i>📊</i><span>نمودار سالن<small>تحلیل وضعیت کویل‌ها</small></span></button><button data-go="xl"><i>📗</i><span>خروجی اکسل<small>فایل Excel</small></span></button><button data-go="pr"><i>🖨</i><span>چاپ لیست<small>چاپ A5</small></span></button></div></div><nav id="side"><img src="icon-192.png" alt=""><button data-go="home">داشبورد</button><button data-go="imp">ورود از اکسل</button><button data-go="form">ثبت کویل جدید</button><button data-go="old">لیست‌های قبلی</button><button data-go="table">مدیریت لیست‌ها</button><button data-go="filter">گزارش‌ها</button><button data-go="scan">اسکن بارکد</button><button data-go="bc">چاپ بارکد</button><button data-go="chart">نمودار سالن</button><button data-go="xl">خروجی اکسل</button><button data-go="pr">چاپ لیست</button><p>Omid Alborz</p></nav><div id="stats"><div>تعداد کویل‌ها<b id="s0"></b></div><div>جمع وزن (کیلو)<b id="s1"></b></div><div>تحویل به نورد<b id="s2"></b></div><div>تحویل به داپلر<b id="s3"></b></div><div>امروز<b id="s4"></b></div></div>
+<div id="home"><header><h1>لیست‌برداری <b>سالن</b></h1><small>ثبت سریع و مدیریت هوشمند کویل‌ها</small></header><img src="hero.jpg" alt=""><div class="tiles"><button data-go="form"><i>＋</i><span>ثبت کویل جدید<small>ورود اطلاعات</small></span></button><button data-go="old"><i>🗂</i><span>لیست‌های قبلی<small>مشاهده و بازیابی</small></span></button><button data-go="imp"><i>⬆</i><span>ورود از اکسل<small>بازیابی لیست قدیمی</small></span></button><button data-go="chart"><i>📊</i><span>نمودار سالن<small>تحلیل وضعیت کویل‌ها</small></span></button><button data-go="xl"><i>📗</i><span>خروجی اکسل<small>فایل Excel</small></span></button><button data-go="pr"><i>🖨</i><span>چاپ لیست<small>چاپ A5</small></span></button></div></div><nav id="side"><img src="icon-192.png" alt=""><button data-go="home">داشبورد</button><button data-go="imp">ورود از اکسل</button><button data-go="form">ثبت کویل جدید</button><button data-go="old">لیست‌های قبلی</button><button data-go="chart">نمودار سالن</button><button data-go="xl">خروجی اکسل</button><button data-go="pr">چاپ لیست</button><p>Omid Alborz</p></nav><div id="stats"><div>تعداد کویل‌ها<b id="s0"></b></div><div>جمع وزن (کیلو)<b id="s1"></b></div><div>تحویل به نورد<b id="s2"></b></div><div>تحویل به داپلر<b id="s3"></b></div><div>امروز<b id="s4"></b></div></div>
 <div id="top"><button data-go="home">⌂ خانه</button><h2 id="title"></h2></div>
 <div class="tools"><button id="new">＋ لیست جدید</button><button id="old">لیست‌های قبلی</button><button data-go="imp">⬆ ورود از اکسل</button></div>
 <input type="file" id="impf" accept=".xlsx" hidden>
 <div class="card" id="arch" hidden></div>
 <p id="lname"></p><p id="syncst"></p>
 <div class="card" id="form">
-<button id="scb" type="button" class="scanbtn">📷 اسکن بارکد — پر شدن خودکار فیلدها</button>
 <div class="fields">
 <label>شماره کویل<input id="coil" name="coil" spellcheck="false" inputmode="numeric" enterkeyhint="next" autocomplete="off"></label>
 <label>ضخامت فعلی<input id="cur" name="cur" spellcheck="false" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label>
@@ -126,12 +102,10 @@ table{font-size:15px}}
 <div class="tools" id="tl2"><button id="xl">خروجی اکسل</button><button id="chbtn">📊 نمودار سالن</button><button id="clr">پاک کردن کل لیست</button></div>
 <div class="card" id="chartp" hidden></div>
 <details class="card" id="flt"><summary>فیلتر گزارش</summary><div id="sortbar"><span>مرتب‌سازی:</span><select id="sk"></select><button id="sd"></button></div><div id="filters"></div><button id="nof">حذف فیلترها</button></details>
-<div class="tools"><button id="pr">چاپ A5</button><button id="bcb">🏷 چاپ بارکد</button></div>
-<div class="card" id="bcp" hidden></div><p id="sum"></p>
+<div class="tools"><button id="pr">چاپ A5</button></div><p id="sum"></p>
 <div class="card wrap"><table><thead><tr><th>#</th><th>کویل</th><th>فعلی</th><th>نهایی</th><th>وزن</th><th>وضعیت</th><th>عرض</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div id="scan" hidden><video id="sv" playsinline muted autoplay></video><div id="sf"></div><p id="sm"></p><div id="sb"><button id="stor" hidden>🔦 چراغ</button><button id="scx">✕ بستن</button></div></div>
 <div id="toast" role="status"></div>
 <div class="bar"><button id="next" class="pri">بعدی ←</button><button id="prev">قبلی</button></div>
 <div id="print"></div>
-<script src="exceljs.min.js"></script><script src="jszip.min.js"></script><script src="app.js"></script><script src="report.js"></script><script src="ui.js"></script><script src="chart.js"></script><script src="barcode.js"></script><script src="sync.js"></script>
+<script src="exceljs.min.js"></script><script src="jszip.min.js"></script><script src="app.js"></script><script src="report.js"></script><script src="ui.js"></script><script src="chart.js"></script><script src="sync.js"></script>
 </body></html>

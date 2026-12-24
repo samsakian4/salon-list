@@ -4,11 +4,7 @@ function view(k){
   if(k==='xl'||k==='pr'){document.body.classList.add('home');return $(k).click()}
   if(k==='home'){$('arch').hidden=true;return scrollTo(0,0)}
   if(k==='old'){$('arch').hidden=false;archive();return $('arch').scrollIntoView()}
-  if(k==='filter'){$('flt').open=true;return $('flt').scrollIntoView()}
-  if(k==='table')return $('rows').closest('.wrap').scrollIntoView();
   if(k==='chart')return chartOpen();
-  if(k==='scan')return scanOpen();
-  if(k==='bc')return bcOpen();
   go(0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)view(b.dataset.go)});

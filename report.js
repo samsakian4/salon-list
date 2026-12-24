@@ -48,7 +48,6 @@ $('nof').onclick=()=>{flt.fill(null);sortK=null;sortD=1;render()};
 
 $('pr').onclick=()=>{
   const l=shown(); if(!l.length)return alert('ردیفی برای چاپ نیست');
-  if(window.setPage)setPage('');
   if(filtered()&&!confirm('فیلتر فعال است؛ فقط ردیف‌های فیلترشده چاپ می‌شود. ادامه؟'))return;
   const total=l.reduce((a,c)=>a+(Number(c[4])||0),0);
   $('print').innerHTML=`<table><thead><tr><th colspan="8">${esc(lists[cur].name)} — ${lists[cur].date}</th></tr><tr>${HEAD.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map(c=>`<tr>${c.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}<tr><th colspan="4">جمع (${l.length} کویل)</th><th>${total.toLocaleString('en')}</th><th colspan="3">کیلو</th></tr></tbody></table>`;
